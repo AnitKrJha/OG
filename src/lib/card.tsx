@@ -5,7 +5,8 @@ import { LOGO_PATHS, LOGO_VIEWBOX, SIGNATURE_PATHS } from "./marks";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
-export const FONT_FAMILY = "Bricolage Grotesque";
+export const FONT_FAMILY = "Inter";
+export const MONO_FAMILY = "JetBrains Mono";
 
 const PAD_X = 72;
 const PAD_Y = 60;
@@ -44,14 +45,13 @@ const tight = (size: number, em = -0.035) => Math.round(size * em * 100) / 100;
 
 /* ─── Pieces ───────────────────────────────────────────────────────────── */
 
-function Aurora({ t }: { t: Theme }) {
-  const [a1, a2, a3, a4] = t.aurora;
-  const s = t.auroraOpacity;
+/** The site's background, still: a soft lift with an ember glow and a teal glow, fading into the page. */
+function Glow({ t }: { t: Theme }) {
   const blobs = [
-    softBlob(a1, "44% 68%", "12% 6%", s),
-    softBlob(a2, "36% 56%", "50% -4%", s * 0.95),
-    softBlob(a3, "42% 66%", "90% 10%", s),
-    softBlob(a4, "50% 46%", "36% 38%", s * 0.8),
+    softBlob(t.warm, "48% 74%", "16% 8%", t.warmAmt),
+    softBlob(t.cool, "40% 64%", "88% 26%", t.coolAmt),
+    softBlob(t.warm, "30% 46%", "64% 0%", t.warmAmt * 0.45),
+    softBlob(t.lift, "80% 90%", "50% 18%", t.liftAmt),
   ];
 
   return (
@@ -64,8 +64,8 @@ function Aurora({ t }: { t: Theme }) {
         height: OG_HEIGHT,
         display: "flex",
         backgroundImage: [
-          // Fade the aurora into the page towards the bottom, like the site's mask.
-          `linear-gradient(to bottom, ${rgba(t.bgRgb, 0)} 0%, ${rgba(t.bgRgb, 0)} 30%, ${rgba(t.bgRgb, 0.7)} 62%, ${rgba(t.bgRgb, 1)} 88%)`,
+          // Fade the light into the page towards the bottom, like the site's vignette.
+          `linear-gradient(to bottom, ${rgba(t.bgRgb, 0)} 0%, ${rgba(t.bgRgb, 0)} 34%, ${rgba(t.bgRgb, 0.65)} 66%, ${rgba(t.bgRgb, 1)} 92%)`,
           ...blobs,
         ].join(", "),
       }}
@@ -82,7 +82,7 @@ function Logo({ color, height }: { color: string; height: number }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       {LOGO_PATHS.map((d) => (
-        <path key={d} d={d} fill={color} stroke={color} strokeWidth={0.4848} />
+        <path key={d} d={d} fill={color} />
       ))}
     </svg>
   );
@@ -104,6 +104,7 @@ function Signature({ color, height }: { color: string; height: number }) {
   );
 }
 
+/** The site's status line: an ember dot and a mono label, in a quiet raised pill. */
 function Pill({ t, children }: { t: Theme; children: ReactNode }) {
   return (
     <div
@@ -111,14 +112,14 @@ function Pill({ t, children }: { t: Theme; children: ReactNode }) {
         display: "flex",
         alignItems: "center",
         height: 44,
-        padding: "0 20px 0 16px",
+        padding: "0 20px 0 17px",
         borderRadius: 999,
-        backgroundColor: t === themes.dark ? "rgba(11, 12, 22, 0.42)" : "rgba(253, 249, 245, 0.6)",
-        boxShadow: `inset 0 0 0 1.5px ${t === themes.dark ? "rgba(245, 241, 236, 0.16)" : "rgba(21, 21, 32, 0.12)"}`,
-        color: t.ink,
-        fontSize: 22,
+        backgroundColor: t.dark ? "rgba(18, 18, 17, 0.6)" : "rgba(255, 253, 249, 0.7)",
+        boxShadow: `inset 0 0 0 1.5px ${t.lineStrong}`,
+        color: t.ink2,
+        fontFamily: MONO_FAMILY,
+        fontSize: 20,
         fontWeight: 500,
-        letterSpacing: tight(22, -0.005),
       }}
     >
       <div
@@ -127,8 +128,8 @@ function Pill({ t, children }: { t: Theme; children: ReactNode }) {
           height: 9,
           borderRadius: 999,
           backgroundColor: t.accent,
-          marginRight: 11,
-          boxShadow: `0 0 0 4px ${t === themes.dark ? "rgba(255, 164, 110, 0.18)" : "rgba(200, 51, 26, 0.14)"}`,
+          marginRight: 12,
+          boxShadow: `0 0 0 4px ${t.accentSoft}`,
         }}
       />
       {children}
@@ -151,10 +152,10 @@ function TopRow({ t, type }: { t: Theme; type?: string }) {
         <div
           style={{
             marginLeft: 16,
-            fontSize: 27,
+            fontSize: 26,
             fontWeight: 600,
             color: t.ink,
-            letterSpacing: tight(27, -0.02),
+            letterSpacing: tight(26, -0.02),
           }}
         >
           anit.dev
@@ -211,7 +212,9 @@ function Footer({
             style={{
               display: "block",
               color: t.ink3,
-              fontWeight: 500,
+              fontFamily: MONO_FAMILY,
+              fontSize: 20,
+              fontWeight: 400,
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",
@@ -245,18 +248,16 @@ function Frame({
   height: number;
   radius: number;
 }) {
-  const ring = 8;
-  const dark = t === themes.dark;
+  // Like a project card on the site: a raised surface with one even inset around the image.
+  const inset = 12;
   return (
     <div
       style={{
         display: "flex",
-        padding: ring,
-        borderRadius: radius + ring,
-        backgroundColor: dark ? "rgba(245, 241, 236, 0.06)" : "rgba(255, 255, 255, 0.55)",
-        boxShadow: dark
-          ? "inset 0 0 0 1.5px rgba(245, 241, 236, 0.12), 0 24px 60px rgba(0, 0, 0, 0.45)"
-          : "inset 0 0 0 1.5px rgba(21, 21, 32, 0.08), 0 24px 60px rgba(60, 40, 30, 0.16)",
+        padding: inset,
+        borderRadius: radius + inset,
+        backgroundColor: t.raise,
+        boxShadow: `inset 0 0 0 1.5px ${t.line}, ${t.shadow}`,
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -291,7 +292,7 @@ function Shell({ t, children }: { t: Theme; children: ReactNode }) {
         color: t.ink2,
       }}
     >
-      <Aurora t={t} />
+      <Glow t={t} />
       <div
         style={{
           position: "relative",
@@ -351,9 +352,9 @@ function DefaultCard(p: CardProps) {
           <div
             style={blockText({
               fontSize: size,
-              fontWeight: 700,
-              lineHeight: 1.04,
-              letterSpacing: tight(size),
+              fontWeight: 600,
+              lineHeight: 1.05,
+              letterSpacing: tight(size, -0.032),
               color: t.ink,
               lineClamp: 4,
               // Satori's balancing is only reliable for short titles.
@@ -380,7 +381,7 @@ function DefaultCard(p: CardProps) {
           ) : null}
         </div>
         {withImage ? (
-          <Frame t={t} src={p.imageSrc!} width={456} height={264} radius={16} />
+          <Frame t={t} src={p.imageSrc!} width={452} height={260} radius={8} />
         ) : null}
       </div>
       <Footer t={t} meta={p.meta} name={showName} />
@@ -394,20 +395,20 @@ export function Card(props: CardProps) {
 
 /* ─── Fonts ────────────────────────────────────────────────────────────── */
 
-export type FontWeightData = Record<400 | 500 | 600 | 700, ArrayBuffer>;
+type Weight = 400 | 500 | 600 | 700;
 
-export function ogFonts(data: FontWeightData) {
-  return (Object.entries(data) as Array<[string, ArrayBuffer]>).map(([weight, buf]) => ({
-    name: FONT_FAMILY,
-    data: buf,
-    weight: Number(weight) as 400 | 500 | 600 | 700,
-    style: "normal" as const,
-  }));
+/** Inter for text (the closest open match to the site's system type), JetBrains Mono for labels and meta. */
+export const FONT_FILES: Array<{ name: string; weight: Weight; file: string }> = [
+  ...([400, 500, 600, 700] as const).flatMap((weight) => [
+    { name: FONT_FAMILY, weight, file: `inter-latin-${weight}-normal.woff` },
+    { name: FONT_FAMILY, weight, file: `inter-latin-ext-${weight}-normal.woff` },
+  ]),
+  { name: MONO_FAMILY, weight: 400, file: "jetbrains-mono-latin-400-normal.woff" },
+  { name: MONO_FAMILY, weight: 500, file: "jetbrains-mono-latin-500-normal.woff" },
+];
+
+export type FontData = Array<{ name: string; weight: Weight; data: ArrayBuffer }>;
+
+export function ogFonts(data: FontData) {
+  return data.map(({ name, weight, data: buf }) => ({ name, data: buf, weight, style: "normal" as const }));
 }
-
-export const FONT_FILES = {
-  400: "BricolageGrotesque-Regular.ttf",
-  500: "BricolageGrotesque-Medium.ttf",
-  600: "BricolageGrotesque-SemiBold.ttf",
-  700: "BricolageGrotesque-Bold.ttf",
-} as const;

@@ -34,7 +34,7 @@ function Signature() {
 export default function Home() {
   return (
     <>
-      <div className="aurora" aria-hidden="true" />
+      <div className="glow" aria-hidden="true" />
       <div className="shell">
         <header className="site-header">
           <a className="brand" href="https://anit.dev">

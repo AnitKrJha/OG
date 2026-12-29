@@ -1,52 +1,52 @@
-/* og.anit.dev, same "Aurora" tokens as anit.dev. */
+/* og.anit.dev, same "Ember" tokens as anit.dev (src/styles/global.css there). */
 
 :root {
   color-scheme: light dark;
 
-  --bg: oklch(0.985 0.007 70);
-  --surface: oklch(0.955 0.011 65);
-  --panel: oklch(0.99 0.006 70 / 0.9);
-  --ink: oklch(0.2 0.022 285);
-  --ink-2: oklch(0.4 0.02 285);
-  --ink-3: oklch(0.52 0.018 285);
-  --line: oklch(0.9 0.012 65);
-  --line-strong: oklch(0.8 0.016 65);
-  --accent: oklch(0.55 0.19 32);
-  --accent-soft: oklch(0.55 0.19 32 / 0.12);
-  --field: oklch(1 0 0 / 0.7);
+  --bg: #f3f0e9;
+  --surface: #e9e6de;
+  --panel: rgba(255, 253, 249, 0.88);
+  --ink: #1b1a18;
+  --ink-2: #4a4844;
+  --ink-3: #6b6964;
+  --line: rgba(27, 26, 24, 0.1);
+  --line-strong: rgba(27, 26, 24, 0.18);
+  --accent: #b64317;
+  --accent-soft: rgba(182, 67, 23, 0.12);
+  --field: rgba(255, 253, 249, 0.75);
+  --shadow-panel: 0 30px 60px -30px rgba(120, 70, 30, 0.3);
 
-  --aurora-1: oklch(0.86 0.1 55);
-  --aurora-2: oklch(0.8 0.13 12);
-  --aurora-3: oklch(0.8 0.1 300);
-  --aurora-4: oklch(0.93 0.09 95);
-  --aurora-opacity: 0.85;
+  --glow-warm: rgba(255, 148, 82, 0.5);
+  --glow-cool: rgba(102, 204, 194, 0.36);
+  --glow-lift: rgba(255, 254, 251, 0.75);
 
   --measure: 72rem;
   --gutter: clamp(1.25rem, 0.8rem + 2vw, 2rem);
   --radius: 1rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Monaco, "Cascadia Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: oklch(0.16 0.02 280);
-    --surface: oklch(0.21 0.022 280);
-    --panel: oklch(0.185 0.021 280 / 0.9);
-    --ink: oklch(0.96 0.008 75);
-    --ink-2: oklch(0.8 0.014 280);
-    --ink-3: oklch(0.66 0.018 280);
-    --line: oklch(0.27 0.02 280);
-    --line-strong: oklch(0.36 0.022 280);
-    --accent: oklch(0.8 0.13 50);
-    --accent-soft: oklch(0.8 0.13 50 / 0.14);
-    --field: oklch(0.14 0.02 280 / 0.6);
+    --bg: #0c0c0b;
+    --surface: #161614;
+    --panel: rgba(18, 18, 17, 0.88);
+    --ink: #ecebe6;
+    --ink-2: #b4b3ad;
+    --ink-3: #8f8e88;
+    --line: rgba(236, 235, 230, 0.1);
+    --line-strong: rgba(236, 235, 230, 0.18);
+    --accent: #ff7a3d;
+    --accent-soft: rgba(255, 122, 61, 0.14);
+    --field: rgba(12, 12, 11, 0.6);
+    --shadow-panel: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
 
-    --aurora-1: oklch(0.42 0.17 275);
-    --aurora-2: oklch(0.45 0.19 345);
-    --aurora-3: oklch(0.56 0.15 42);
-    --aurora-4: oklch(0.42 0.09 215);
-    --aurora-opacity: 0.7;
+    /* concentrated: thin wide glows on near-black read as brown */
+    --glow-warm: rgba(255, 92, 36, 0.3);
+    --glow-cool: rgba(51, 194, 209, 0.18);
+    --glow-lift: rgba(64, 62, 58, 0.5);
   }
 }
 
@@ -59,7 +59,7 @@
 html {
   background: var(--bg);
   color: var(--ink-2);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -105,9 +105,9 @@ code {
   border-radius: 6px;
 }
 
-/* ─── Aurora ───────────────────────────────────────────────────────────── */
+/* ─── Glow: the site's background light, still ────────────────────────── */
 
-.aurora {
+.glow {
   position: absolute;
   inset: 0 0 auto 0;
   height: clamp(30rem, 75vh, 46rem);
@@ -118,31 +118,29 @@ code {
   mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
 }
 
-.aurora::before {
+.glow::before {
   content: "";
   position: absolute;
   inset: -20% -10% 0 -10%;
-  opacity: var(--aurora-opacity);
   background:
-    radial-gradient(38% 55% at 16% 22%, var(--aurora-1), transparent 70%),
-    radial-gradient(34% 48% at 52% 6%, var(--aurora-2), transparent 70%),
-    radial-gradient(40% 60% at 88% 20%, var(--aurora-3), transparent 70%),
-    radial-gradient(46% 38% at 38% 44%, var(--aurora-4), transparent 72%);
-  filter: blur(48px) saturate(1.1);
+    radial-gradient(40% 58% at 18% 18%, var(--glow-warm), transparent 70%),
+    radial-gradient(36% 52% at 86% 26%, var(--glow-cool), transparent 70%),
+    radial-gradient(70% 80% at 50% 14%, var(--glow-lift), transparent 72%);
+  filter: blur(40px);
   transform-origin: 50% 30%;
-  animation: aurora-drift 42s var(--ease-out) infinite alternate;
+  animation: glow-drift 42s var(--ease-out) infinite alternate;
   will-change: transform;
 }
 
-@keyframes aurora-drift {
+@keyframes glow-drift {
   0% {
-    transform: translate3d(-3%, 0, 0) rotate(-2deg) scale(1);
+    transform: translate3d(-3%, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(2%, 2%, 0) rotate(1.5deg) scale(1.06);
+    transform: translate3d(2%, 2%, 0) scale(1.05);
   }
   100% {
-    transform: translate3d(4%, -1%, 0) rotate(3deg) scale(1.02);
+    transform: translate3d(4%, -1%, 0) scale(1.02);
   }
 }
 
@@ -189,7 +187,7 @@ code {
 
 .hero h1 {
   font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4rem);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.035em;
 }
@@ -425,7 +423,7 @@ input:disabled {
   background: var(--surface);
   box-shadow:
     0 0 0 1px var(--line),
-    0 30px 60px -30px oklch(0.2 0.05 280 / 0.45);
+    var(--shadow-panel);
 }
 .frame img {
   display: block;
@@ -518,7 +516,7 @@ input:disabled {
 
 .reference h2 {
   font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
