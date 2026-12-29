@@ -1,27 +1,22 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ALLOWED_IMAGE_HOSTS } from "./params";
-import { FONT_FILES, type FontWeightData } from "./card";
+import { FONT_FILES, type FontData } from "./card";
 
 const ASSETS_DIR = join(process.cwd(), "src", "assets");
 
-let fontsPromise: Promise<FontWeightData> | undefined;
+let fontsPromise: Promise<FontData> | undefined;
 
 async function readAsset(name: string) {
   const buf = await readFile(join(ASSETS_DIR, name));
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
 }
 
-/** Bricolage Grotesque in the weights the card uses. Cached per instance. */
-export function loadFonts(): Promise<FontWeightData> {
-  fontsPromise ??= (async () => {
-    const entries = await Promise.all(
-      Object.entries(FONT_FILES).map(
-        async ([weight, file]) => [weight, await readAsset(file)] as const,
-      ),
-    );
-    return Object.fromEntries(entries) as unknown as FontWeightData;
-  })().catch((error) => {
+/** The card's fonts (see FONT_FILES). Cached per instance. */
+export function loadFonts(): Promise<FontData> {
+  fontsPromise ??= Promise.all(
+    FONT_FILES.map(async ({ name, weight, file }) => ({ name, weight, data: await readAsset(file) })),
+  ).catch((error) => {
     fontsPromise = undefined;
     throw error;
   });

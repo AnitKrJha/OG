@@ -1,6 +1,6 @@
 # og.anit.dev
 
-Open Graph images for [anit.dev](https://anit.dev), rendered on the fly from a URL. The cards use the site's "Aurora" look: a soft gradient over deep ink (or warm paper), Bricolage Grotesque, the AJ mark and the handwritten signature.
+Open Graph images for [anit.dev](https://anit.dev), rendered on the fly from a URL. The cards use the site's "Ember" look: near-black (or warm paper) with soft ember and teal light, Inter with JetBrains Mono for labels and meta, the AX mark in black and white, and the handwritten signature.
 
 The landing page at [og.anit.dev](https://og.anit.dev) is a playground: fill in the fields, watch the preview, copy the URL.
 
@@ -55,5 +55,6 @@ pnpm preview    # render sample cards to /tmp/og-preview without a server
 - `src/lib/card.tsx`: the card JSX, type scale and layouts.
 - `src/lib/params.ts`: parsing, clamping and the image host allowlist.
 - `src/lib/assets.ts`: fonts and the guarded cover image fetch.
-- `src/lib/theme.ts`: Aurora tokens converted from OKLCH to sRGB for satori.
+- `src/lib/theme.ts`: Ember tokens from the site, in sRGB for satori.
+- `src/assets/`: Inter and JetBrains Mono (WOFF, from Fontsource; OFL licences alongside).
 - `src/app/page.tsx`, `src/app/playground.tsx`: the playground.

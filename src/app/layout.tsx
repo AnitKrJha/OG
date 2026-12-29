@@ -1,18 +1,5 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-
-const bricolage = localFont({
-  src: [
-    { path: "../assets/BricolageGrotesque-Regular.ttf", weight: "400", style: "normal" },
-    { path: "../assets/BricolageGrotesque-Medium.ttf", weight: "500", style: "normal" },
-    { path: "../assets/BricolageGrotesque-SemiBold.ttf", weight: "600", style: "normal" },
-    { path: "../assets/BricolageGrotesque-Bold.ttf", weight: "700", style: "normal" },
-  ],
-  variable: "--font-sans",
-  display: "swap",
-});
-
 const title = "OG image generator for anit.dev";
 const description =
   "Open Graph cards for anit.dev, rendered on the fly from a URL. Pick a title, a label and an optional cover, then copy the link.";
@@ -41,14 +28,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdf9f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c16" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f0e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c0b" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={bricolage.variable}>
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

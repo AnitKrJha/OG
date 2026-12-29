@@ -18,7 +18,7 @@ const samples: Record<string, string> = {
   "01-default": "",
   "02-short": "title=Blog&type=Writing",
   "03-long":
-    "title=How I rebuilt my personal site around a single quiet column and one soft aurora gradient that drifts&type=Blog",
+    "title=How I rebuilt my personal site around a single quiet column and one soft ember light that drifts&type=Blog",
   "04-desc-meta":
     "title=Customising the GRUB theme on Fedora&type=Blog&description=A step by step guide to replacing the default boot menu with a clean, readable theme that survives kernel updates.&meta=Oct 15, 2023 · 8 min read",
   "05-image":

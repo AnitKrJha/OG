@@ -1,6 +1,6 @@
 /**
- * anit.dev "Aurora" tokens, converted from the site's OKLCH values to sRGB
- * because satori does not understand oklch().
+ * anit.dev "Ember" tokens (the site's src/styles/global.css), in sRGB for satori.
+ * Near-black or warm paper, with ember and teal light, like the site's background shader.
  */
 
 export type ThemeName = "dark" | "light";
@@ -8,56 +8,69 @@ export type ThemeName = "dark" | "light";
 type Rgb = readonly [number, number, number];
 
 export interface Theme {
+  dark: boolean;
   bg: string;
-  surface: string;
+  /** Raised surfaces: the image frame and the pill. */
+  raise: string;
   ink: string;
   ink2: string;
   ink3: string;
   line: string;
   lineStrong: string;
   accent: string;
-  /** Aurora colours as RGB triplets so we can build soft alpha ramps. */
-  aurora: readonly [Rgb, Rgb, Rgb, Rgb];
-  auroraOpacity: number;
+  accentSoft: string;
+  /** Background light: an ember glow, a teal glow and a soft lift, as RGB so we can ramp alpha. */
+  warm: Rgb;
+  cool: Rgb;
+  lift: Rgb;
+  warmAmt: number;
+  coolAmt: number;
+  liftAmt: number;
   bgRgb: Rgb;
+  shadow: string;
 }
 
 export const themes: Record<ThemeName, Theme> = {
   dark: {
-    bg: "#0b0c16", // oklch(0.16 0.02 280)
-    surface: "#161722", // oklch(0.21 0.022 280)
-    ink: "#f5f1ec", // oklch(0.96 0.008 75)
-    ink2: "#bcbdc7", // oklch(0.8 0.014 280)
-    ink3: "#90919d", // oklch(0.66 0.018 280)
-    line: "#242530", // oklch(0.27 0.02 280)
-    lineStrong: "#3b3c49", // oklch(0.36 0.022 280)
-    accent: "#ffa46e", // oklch(0.8 0.13 50)
-    aurora: [
-      [55, 59, 167], // indigo  oklch(0.42 0.17 275)
-      [150, 2, 109], // magenta oklch(0.45 0.19 345)
-      [186, 79, 31], // ember   oklch(0.56 0.15 42)
-      [0, 88, 107], // teal    oklch(0.42 0.09 215)
-    ],
-    auroraOpacity: 0.74,
-    bgRgb: [11, 12, 22],
+    dark: true,
+    bg: "#0c0c0b",
+    raise: "#121211",
+    ink: "#ecebe6",
+    ink2: "#b4b3ad",
+    ink3: "#8f8e88",
+    line: "rgba(236, 235, 230, 0.1)",
+    lineStrong: "rgba(236, 235, 230, 0.16)",
+    accent: "#ff7a3d",
+    accentSoft: "rgba(255, 122, 61, 0.16)",
+    // Kept concentrated: thin wide glows on near-black read as brown.
+    warm: [255, 92, 36],
+    cool: [51, 194, 209],
+    lift: [64, 62, 58],
+    warmAmt: 0.34,
+    coolAmt: 0.2,
+    liftAmt: 0.5,
+    bgRgb: [12, 12, 11],
+    shadow: "0 24px 60px rgba(0, 0, 0, 0.5)",
   },
   light: {
-    bg: "#fdf9f5", // oklch(0.985 0.007 70)
-    surface: "#f6efe9", // oklch(0.955 0.011 65)
-    ink: "#151520", // oklch(0.2 0.022 285)
-    ink2: "#464652", // oklch(0.4 0.02 285)
-    ink3: "#676873", // oklch(0.52 0.018 285)
-    line: "#e4ddd6", // oklch(0.9 0.012 65)
-    lineStrong: "#c5bcb3", // oklch(0.8 0.016 65)
-    accent: "#c8331a", // oklch(0.55 0.19 32)
-    aurora: [
-      [255, 192, 145], // peach  oklch(0.86 0.1 55)
-      [255, 153, 167], // rose   oklch(0.8 0.13 12)
-      [199, 175, 245], // lilac  oklch(0.8 0.1 300)
-      [250, 232, 162], // butter oklch(0.93 0.09 95)
-    ],
-    auroraOpacity: 0.9,
-    bgRgb: [253, 249, 245],
+    dark: false,
+    bg: "#f3f0e9",
+    raise: "#fffdf9",
+    ink: "#1b1a18",
+    ink2: "#4a4844",
+    ink3: "#6b6964",
+    line: "rgba(27, 26, 24, 0.1)",
+    lineStrong: "rgba(27, 26, 24, 0.16)",
+    accent: "#b64317",
+    accentSoft: "rgba(182, 67, 23, 0.12)",
+    warm: [255, 148, 82],
+    cool: [102, 204, 194],
+    lift: [255, 254, 251],
+    warmAmt: 0.5,
+    coolAmt: 0.34,
+    liftAmt: 0.7,
+    bgRgb: [243, 240, 233],
+    shadow: "0 24px 60px rgba(120, 70, 30, 0.16)",
   },
 };
 
@@ -67,7 +80,7 @@ export function rgba([r, g, b]: Rgb, a: number): string {
 
 /**
  * A radial gradient whose alpha follows a smooth, roughly gaussian falloff.
- * Satori has no blur filter, so this ramp is what makes the blobs feel soft.
+ * Satori has no blur filter, so this ramp is what makes the glows feel soft.
  */
 export function softBlob(
   color: Rgb,
